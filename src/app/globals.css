@@ -727,6 +727,22 @@ button { font: inherit; color: inherit; }
   .curso .btn { justify-self: stretch; white-space: normal; text-align: center; }
 }
 
+/* catálogo de serviços (elétrica) — reaproveita o acordeão de cursos */
+.servico__bloco { display: grid; gap: 10px; }
+.servico__rotulo { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.checks--2 { gap: 8px 24px; }
+.checks--2 li { font-size: 0.94rem; }
+@media (min-width: 640px) { .checks--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* linha do tempo curta (sobre) */
+.marcos { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; border-left: 2px solid var(--line); }
+.marcos li { position: relative; padding: 0 0 22px 24px; display: grid; gap: 4px; }
+.marcos li:last-child { padding-bottom: 0; }
+.marcos li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.marcos strong { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; color: var(--accent-ink); }
+.marcos span { color: var(--ink-2); line-height: 1.55; }
+.on-dark .lista-tec li { font-weight: 500; }
+
 /* 19. CERTIFICAÇÕES, VÍDEO, FAIXAS ========================================= */
 .certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .cert { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }

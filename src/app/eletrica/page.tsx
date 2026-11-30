@@ -9,24 +9,18 @@ import { Video } from '@/components/site/Video'
 import { Reveal } from '@/components/site/Reveal'
 import { Wpp } from '@/components/site/Wpp'
 import { Icon, WhatsappIcon, type IconName } from '@/components/site/Icon'
-import { SERVICOS, NAV_ELETRICA } from '@/data/eletrica'
+import { Servicos } from '@/components/eletrica/Servicos'
+import { ESCOPO, MARCOS, OFICINA_EX, SERVICOS, CERTIFICACOES, BASE_APOIO, NAV_ELETRICA } from '@/data/eletrica'
 import { getSite, getVideos, getParceiros } from '@/sanity/content'
 import { wa, mail } from '@/lib/links'
 
 export const metadata: Metadata = {
-  title: 'Lifting Elétrica — serviços elétricos navais, offshore e industriais',
+  title: 'Lifting Electric & Instrumentation — elétrica e instrumentação naval e industrial',
   description:
-    'Assistência técnica elétrica e comercial na área naval e industrial: reparo, manutenção, instalação, inspeção e automação — com equipe própria, especializada e certificada.',
+    'Há mais de 30 anos em soluções elétricas e instrumentação nos setores naval e industrial. Inspeção, manutenção e reparo de equipamentos “Ex” certificados nas normas IEC NBR 60079-17 e 60079-19, com ISO 9001, 14001 e 45001.',
 }
 
-const ICONES: Record<string, IconName> = {
-  Reparo: 'wrench',
-  Manutenção: 'pulse',
-  Instalação: 'plug',
-  Inspeção: 'search',
-  'Serviços especiais': 'shield',
-  'Painéis e motores': 'bolt',
-}
+const ICONES: IconName[] = ['wrench', 'search', 'plug', 'award']
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
 
@@ -55,9 +49,9 @@ export default async function EletricaPage() {
       <main id="conteudo">
         <PageHero
           empresa="Lifting Elétrica"
-          rotulo="Naval · Offshore · Industrial"
+          rotulo="Electric & Instrumentation · desde 1993"
           titulo="A energia por trás de quem opera no mar e na indústria."
-          lead="Assistência técnica elétrica e comercial na área naval e industrial: reparo, manutenção, instalação, inspeção e automação — com equipe própria, especializada e certificada."
+          lead="Especialistas em soluções elétricas e instrumentação nos setores naval e industrial. Inspeção, manutenção e reparo de equipamentos “Ex” com rastreabilidade, segurança e eficiência."
           imagem={{ src: '/assets/eletrica/termografia-painel.jpg', alt: 'Técnico da Lifting em inspeção termográfica de painel elétrico', posicao: '62% 35%' }}
           acoes={
             <>
@@ -70,9 +64,9 @@ export default async function EletricaPage() {
             </>
           }
           fatos={[
-            { valor: '3 certificações ISO', label: '9001, 14001 e 45001 — qualidade, meio ambiente e segurança' },
-            { valor: 'Onshore + offshore', label: 'Atendimento em unidades marítimas e industriais' },
-            { valor: 'Equipe própria', label: 'Técnicos especializados e certificados' },
+            { valor: '+30 anos', label: 'De história nos setores naval e industrial' },
+            { valor: '+1.500 serviços', label: 'Realizados em terra e embarcado' },
+            { valor: 'Certificada “Ex”', label: 'IEC NBR 60079-17 e 60079-19 · ISO 9001, 14001 e 45001' },
           ]}
         />
 
@@ -80,19 +74,23 @@ export default async function EletricaPage() {
           <div className="container split">
             <div className="split__texto" data-reveal>
               <p className="label">Sobre nós</p>
-              <h2 id="sobre-titulo" className="t-h2">Especialistas em manter a operação viva.</h2>
+              <h2 id="sobre-titulo" className="t-h2">Mais de 30 anos mantendo a operação viva.</h2>
               <p className="t-body">
-                Somos uma empresa do ramo de eletricidade especializada em reparos, manutenção e instalação
-                de equipamentos elétricos e de automação, e prestadora de serviços de assistência técnica,
-                elétrica e comercial na área naval e industrial.
+                Somos especialistas em soluções elétricas e instrumentação no setor naval e industrial. Com
+                certificações internacionais ISO 9001, 14001 e 45001 e acreditação nas normas IEC NBR 60079-17 e
+                60079-19, entregamos inspeção, manutenção e reparo de equipamentos “Ex” com rastreabilidade,
+                segurança e eficiência.
               </p>
-              <p className="t-body">
-                Localizada estrategicamente na Baía de Guanabara e certificada ISO 9001:2015, ISO 14001:2015 e
-                ISO 45001:2018, atendemos com qualidade, eficiência e segurança — do atendimento inicial à
-                conclusão dos serviços.
-              </p>
+              <ol className="marcos">
+                {MARCOS.map(m => (
+                  <li key={m.num}>
+                    <strong>{m.num} · {m.titulo}</strong>
+                    <span>{m.desc}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <figure className="split__media" data-reveal="media" style={d(100)}>
+            <figure className="split__media split__media--retrato" data-reveal="media" style={d(100)}>
               <Image
                 src="/assets/eletrica/reparo-motor.jpg"
                 alt="Técnicos da Lifting em manutenção de motor elétrico"
@@ -107,24 +105,127 @@ export default async function EletricaPage() {
         <section id="servicos" className="section section--white" aria-labelledby="servicos-titulo">
           <div className="container">
             <div className="section-head section-head--split" data-reveal>
-              <p className="label">O que fazemos</p>
+              <p className="label">Nosso escopo</p>
               <h2 id="servicos-titulo" className="t-h2">Do diagnóstico à entrega, com relatório técnico.</h2>
               <p className="t-lead">
-                Seis frentes de serviço para manter painéis, motores e instalações funcionando — em terra ou
-                embarcado.
+                Quatro frentes de atuação e {SERVICOS.length} serviços com requisito legal e entregáveis definidos —
+                em terra ou embarcado.
               </p>
             </div>
-            <ul className="features features--3">
-              {SERVICOS.map((s, i) => (
+            <ul className="features">
+              {ESCOPO.map((s, i) => (
                 <li className="feature" key={s.titulo} data-reveal style={d(Math.min(i, 5) * 60)}>
                   <span className="feature__ico">
-                    <Icon name={ICONES[s.titulo] ?? 'bolt'} />
+                    <Icon name={ICONES[i] ?? 'bolt'} />
                   </span>
                   <h3 className="t-h3">{s.titulo}</h3>
                   <p>{s.desc}</p>
                 </li>
               ))}
             </ul>
+
+            <div className="section-head" data-reveal style={{ marginTop: 'clamp(56px, 7vw, 88px)' }}>
+              <p className="label">Escopo de serviços</p>
+              <h3 className="t-h2" style={{ fontSize: 'clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem)' }}>
+                Escolha o serviço e veja normas e entregáveis.
+              </h3>
+            </div>
+            <Servicos servicos={SERVICOS} whatsapp={g.whatsapp} />
+          </div>
+        </section>
+
+        <section id="oficina" className="section section--accent-dark" aria-labelledby="oficina-titulo">
+          <div className="container split" style={{ alignItems: 'start' }}>
+            <div className="split__texto on-dark" data-reveal>
+              <p className="label">Oficina de reparos “Ex”</p>
+              <h2 id="oficina-titulo" className="t-h2">Por que realizar a manutenção conosco?</h2>
+              <p className="t-lead">
+                Somos uma empresa de serviços “Ex” certificada: atendemos rigorosamente às normas ABNT NBR IEC
+                60079-19 e 60079-17, garantindo que todo o processo de reparo preserve a integridade dos tipos de
+                proteção “Ex” do equipamento.
+              </p>
+              <p className="t-body">
+                Nossa equipe de engenheiros e técnicos certificados atua em reparos e inspeções com rastreabilidade
+                total, conforme exigido pelos organismos certificadores. O compromisso é com a segurança, a
+                confiabilidade e a conformidade total.
+              </p>
+            </div>
+            <div className="split__texto on-dark" data-reveal style={d(100)}>
+              <ul className="lista-tec">
+                {OFICINA_EX.map((item, i) => (
+                  <li key={item}>
+                    <span>{item}</span>
+                    <code>{String(i + 1).padStart(2, '0')}</code>
+                  </li>
+                ))}
+              </ul>
+              <div className="btn-row">
+                <a className="btn btn--light" href={wa(g.whatsapp, 'Olá! Gostaria de um orçamento para manutenção ou reparo de equipamento “Ex”.')} target="_blank" rel="noopener">
+                  Orçar reparo “Ex” <Icon name="arrow-right" className="ico-arrow" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="certificacoes" className="section" aria-labelledby="cert-titulo">
+          <div className="container">
+            <div className="section-head" data-reveal>
+              <p className="label">Certificações</p>
+              <h2 id="cert-titulo" className="t-h2">Qualidade comprovada por padrões internacionais.</h2>
+            </div>
+            <ul className="certs">
+              {CERTIFICACOES.map((c, i) => (
+                <li className="cert" key={c.titulo} data-reveal style={d(i * 70)}>
+                  <h3 className="t-h3">{c.titulo}</h3>
+                  <div className="tags">
+                    {c.selos.map(selo => (
+                      <span key={selo}>{selo}</span>
+                    ))}
+                  </div>
+                  <p>{c.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="estrutura" className="section section--white" aria-labelledby="estrutura-titulo">
+          <div className="container" style={{ display: 'grid', gap: 'clamp(28px, 4vw, 44px)' }}>
+            <div className="section-head section-head--split" data-reveal style={{ marginBottom: 0 }}>
+              <p className="label">Nossa estrutura</p>
+              <h2 id="estrutura-titulo" className="t-h2">Base de apoio marítimo e offshore.</h2>
+              <p className="t-lead">
+                Localizada estrategicamente na Baía de Guanabara, nossa base operacional tem infraestrutura
+                completa para atender às necessidades de cada operação.
+              </p>
+            </div>
+            <figure className="banda" data-reveal="media">
+              <Image
+                src="/assets/eletrica/base-baia-guanabara.jpg"
+                alt="Vista aérea da base da Lifting na Baía de Guanabara, com galpões, pátio e píer"
+                fill
+                sizes="(max-width: 1240px) 100vw, 1240px"
+                style={{ objectFit: 'cover' }}
+              />
+              <span className="banda__shade" aria-hidden="true" />
+              <dl>
+                <div><dt>Localização</dt><dd>Baía de Guanabara</dd></div>
+                <div><dt>Acesso</dt><dd>Terra e mar</dd></div>
+                <div><dt>Desde</dt><dd>1993</dd></div>
+              </dl>
+            </figure>
+            <ul className="checks checks--2" data-reveal>
+              {BASE_APOIO.map(e => (
+                <li key={e}>
+                  <Icon name="check" />
+                  <span>{e}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="t-body" data-reveal>
+              Precisa de espaço para equipamentos ou equipes? <a href="/logistica">Conheça a Lifting Logistic →</a>
+            </p>
           </div>
         </section>
 
@@ -196,7 +297,7 @@ export default async function EletricaPage() {
 
       <Footer
         marca={{ tipo: 'logo', src: '/assets/logos/lifting-eletrica-logo-branco.png', alt: 'Lifting Elétrica', width: 734, height: 213 }}
-        sobre="Reparo, manutenção, instalação, inspeção e automação de equipamentos elétricos — naval, offshore e industrial."
+        sobre="Soluções elétricas e instrumentação para os setores naval e industrial — inspeção, manutenção e reparo de equipamentos “Ex” desde 1993."
         canais={[
           { label: g.telefone, href: g.telefoneHref },
           { label: g.email, href: mail(g.email) },
